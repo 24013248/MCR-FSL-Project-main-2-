@@ -1,0 +1,28 @@
+# configs/C-GQA.yaml
+data:
+  root: 'datasets/C-GQA'                              # 相对项目根目录；images/ 与 obj_splits.json 位于其下
+  split_file: 'datasets/C-GQA/obj_splits.json'        # 名词不相交划分（train 370 / val 80 / test 79 类）
+  n_way: 5          # 每个 episode 的类别数（名词类）
+  k_shot: 1         # 每类支持样本数
+  n_query: 15       # 每类查询样本数
+  image_size: 224
+
+model:
+  clip_model: "ViT-B/32"    # 视觉与文本输出维度均为 512
+  feature_dim: 512
+  n_heads: 8
+  dropout: 0.1
+  distance: "euclidean"     # 原型距离度量
+
+training:
+  episodes: 200        # 训练 episode 数
+  lr: 0.0001           # 学习率
+  weight_decay: 0.0001
+  lambda_rec: 0.1      # 式(13) 重建损失权重 λrec
+  val_freq: 20         # 每多少个 episode 验证一次
+  val_episodes: 20     # 验证 episode 数
+  test_episodes: 200   # 测试 episode 数
+  log_dir: 'logs'      # 日志与 checkpoint 目录
+
+memory:
+  alpha: 0.9           # 式(10) 记忆更新系数（EMA）

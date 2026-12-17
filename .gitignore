@@ -1,0 +1,12 @@
+datasets/
+__pycache__/
+*.pth
+*.ckpt
+*.h5
+*.onnx
+*.tar
+*.tar.gz
+*.zip
+*.rar
+.vs/
+.idea/
